@@ -16,6 +16,7 @@ import { buildHierarchy, clampCount, clustersAt } from 'src/dendrogram';
 import { plural, preferredUnits } from 'src/format';
 import useResolvedTheme from 'src/hooks/useResolvedTheme';
 import useUploads from 'src/hooks/useUploads';
+import { downloadKml } from 'src/kml';
 import { boundsOf, buildMapData } from 'src/mapData';
 import { readUrlState, type Selection, selectionKey, writeUrlState } from 'src/selection';
 import { checkFile } from 'src/uploads';
@@ -193,7 +194,7 @@ export default function App() {
                           download
                           href={sampleFileUrl(selection.id)}
                         >
-                          download the KML
+                          original KML
                         </a>
                       </>
                     )}
@@ -217,6 +218,13 @@ export default function App() {
                   value={count}
                 />
                 <LevelSummary groupCount={at.groups.length} level={level} units={units} />
+                <button
+                  className={'self-start text-sm text-accent underline underline-offset-2'}
+                  onClick={() => downloadKml(clustering, at)}
+                  type={'button'}
+                >
+                  Export clusters as KML
+                </button>
                 <p aria-live={'polite'} className={'sr-only'}>
                   {plural(count, 'cluster')}: {plural(at.groups.length, 'group')} and {at.lone.length} on
                   their own.
