@@ -93,6 +93,12 @@ these places should I visit on the same day?
 - Any other KML, KMZ or GeoJSON file with points works too. Lines and shapes
   are skipped.
 
+Set the slider to the number of clusters you want and choose **Export clusters
+as KML**. Import the file into a layer in Google My Maps. Each point keeps its
+name and coordinates, with its group in the description and the `Group` field.
+The file lists each group's places in walking order when a route is available.
+Places on their own are included too. The browser creates the file locally.
+
 ## Stack
 
 | Layer | Choice |
